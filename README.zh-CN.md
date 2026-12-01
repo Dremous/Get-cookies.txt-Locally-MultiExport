@@ -59,25 +59,6 @@ npm run build:firefox
 如果加载后站点列表为空，打开 `about:addons`，选中本扩展，进入「权限」页，启用
 「访问所有网站的数据」（Access your data for all websites），让 `chrome.cookies` 能读取 cookie。
 
-### Firefox AMO 手动发布
-
-`Publish Firefox add-on` workflow 只能手动触发。在 GitHub Actions 中启动时，输入与 `package.json` 完全一致的版本号；
-推送 tag 或创建 Release 都不会自动提交 AMO。workflow 会先校验 `v<version>` tag 是否指向本次发布的提交，再构建
-Firefox ZIP、执行检查与测试，并通过 `web-ext sign --channel=listed --approval-timeout=0` 上传并提交 AMO 审核。
-命令在提交后返回，审核与签名由 AMO 异步完成。
-
-`publish` job 同时使用名为 `amo` 的 GitHub Environment。请在 **Settings → Environments → amo** 中配置 required
-reviewers；否则手动触发仍只受仓库 workflow 权限约束。
-
-需要在仓库 Secrets 中配置：
-
-- `AMO_API_KEY` —— [AMO API 凭据](https://addons.mozilla.org/developers/addon/api/key/) 中的 JWT issuer
-- `AMO_API_SECRET` —— 同一页面的 JWT secret
-
-[`amo-metadata.json`](amo-metadata.json) 提供首次上架所需的分类、摘要、许可证等元数据。workflow 使用
-`manifest-firefox.json` 中 fork 独立的扩展 ID。已经发布的 tag 不要强制覆盖；每次提交 AMO 前应递增
-manifest/package 版本。
-
 ## 使用
 
 ### 当前站点
