@@ -64,26 +64,6 @@ Firefox 140+ is required on desktop (Android 142+), because the manifest uses
 If the site list is empty after loading the temporary add-on, open `about:addons`, select the extension, open
 **Permissions**, and enable **Access your data for all websites** so the `chrome.cookies` API can read cookies.
 
-### Firefox AMO publishing
-
-The `Publish Firefox add-on` workflow is manual-only. Start it from GitHub Actions and enter the exact version from
-`package.json`; a tag push or release does not submit to AMO. The workflow verifies that `v<version>` points to the
-exact commit being published, then builds the Firefox ZIP, runs the checks and tests, extracts the built package, and
-calls `web-ext sign --channel=listed --approval-timeout=0`. The command exits after submission; AMO review and signing
-continue asynchronously.
-
-The `publish` job also uses the `amo` GitHub Environment. Configure **Settings → Environments → amo** with required
-reviewers; without that protection, a manual dispatch is still only as safe as the repository's workflow permissions.
-
-Add these repository secrets:
-
-- `AMO_API_KEY` — the JWT issuer from [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/)
-- `AMO_API_SECRET` — the JWT secret from the same page
-
-[`amo-metadata.json`](amo-metadata.json) contains the metadata required for the first listed version. The workflow
-uses the fork-specific Firefox add-on ID already present in `manifest-firefox.json`. Do not force-move an already
-published tag; bump the manifest/package version for each AMO submission.
-
 ## Usage
 
 ### Current site
