@@ -46,6 +46,11 @@ const SITE_COOKIE_VALUES = {
   '127.0.0.1': 'abc123',
   '127.0.0.2': 'def456',
 };
+// Firefox 161 accepts a tab in a Set-Cookie value. The Netscape text format is
+// tab-delimited, so the exporter must percent-encode it instead of writing a
+// row that curl silently drops.
+const TAB_COOKIE_VALUE = 'left\tright';
+
 const resolveFirefoxBinary = () => {
   if (process.env.FIREFOX_BIN) return process.env.FIREFOX_BIN;
   try {
@@ -304,7 +309,11 @@ const run = async () => {
   const server = http.createServer((req, res) => {
     const hostname = req.headers.host?.split(':')[0] ?? '';
     const value = SITE_COOKIE_VALUES[hostname] ?? 'unknown-host';
-    res.setHeader('Set-Cookie', `sid=${value}; Path=/; SameSite=Lax`);
+    const cookies = [`sid=${value}; Path=/; SameSite=Lax`];
+    if (hostname === '127.0.0.1') {
+      cookies.push(`tabby=${TAB_COOKIE_VALUE}; Path=/; SameSite=Lax`);
+    }
+    res.setHeader('Set-Cookie', cookies);
     res.end('ok');
   });
   await new Promise((resolve, reject) => {
@@ -377,6 +386,12 @@ const run = async () => {
           `Test server cookie ${value} was not stored; got ${[...afterValues].join(', ')}.`,
         );
       }
+    }
+    const tabCookie = after.find((cookie) => cookie.name === 'tabby');
+    if (tabCookie?.value !== TAB_COOKIE_VALUE) {
+      throw new Error(
+        `Firefox did not store the tab Set-Cookie value; got ${JSON.stringify(tabCookie?.value)}.`,
+      );
     }
 
     // Verify the Firefox background badge against a real site tab. The E2E
@@ -528,6 +543,28 @@ const run = async () => {
       throw new Error(
         `Single-site export leaked the other site cookie ${otherCookie}.`,
       );
+    }
+    // A tab inside a value must be percent-encoded: a raw tab turns the row
+    // into eight columns and curl drops the whole line.
+    if (!singleText.includes('\ttabby\tleft%09right')) {
+      throw new Error(
+        'Netscape export did not percent-encode the tab in the cookie value.',
+      );
+    }
+    if (/\ttabby\tleft\tright/.test(singleText)) {
+      throw new Error(
+        'Netscape export wrote a raw tab inside the cookie value.',
+      );
+    }
+    const singleRows = singleText
+      .split('\n')
+      .filter((line) => line && !line.startsWith('#'));
+    for (const row of singleRows) {
+      if (row.split('\t').length !== 7) {
+        throw new Error(
+          `Netscape row does not have seven columns: ${JSON.stringify(row)}`,
+        );
+      }
     }
     console.log(`Single-site export OK: ${path.basename(singlePath)}`);
 

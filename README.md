@@ -182,6 +182,13 @@ tests/                  node:test suites
 See [`CHROMEWEBSTORE.md`](CHROMEWEBSTORE.md) for the listing copy, permission justifications, privacy disclosures,
 and review checklist used when submitting this fork to the Chrome Web Store.
 
+### Microsoft Edge Add-ons
+
+The `Publish Edge add-on` workflow uploads and publishes an existing store product through the Edge Add-ons Update
+REST API. It needs `EDGE_API_KEY`, `EDGE_CLIENT_ID` and `EDGE_PRODUCT_ID` repository secrets. The API cannot create a
+new product or edit listing metadata, so the first listing must be created in Partner Center. See
+[`EDGEWEBSTORE.md`](EDGEWEBSTORE.md).
+
 ## License
 
 MIT, same as upstream. Original work © 2023 [kairi](https://github.com/kairi003); see [LICENSE](LICENSE).

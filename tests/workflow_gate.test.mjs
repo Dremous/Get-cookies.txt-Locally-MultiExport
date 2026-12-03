@@ -94,3 +94,24 @@ test('AMO publish requires a release tag at HEAD and a protected environment', (
     /if \[ "\$HEAD_SHA" != "\$TAG_SHA" \]; then[\s\S]*?exit 1/,
   );
 });
+
+test('Edge publish waits for tests and uses the v1.1 upload/publish endpoints', () => {
+  const edgeWorkflow = read('../.github/workflows/publish-edge.yml');
+  assert.match(edgeWorkflow, /on:\n\s+workflow_dispatch:/);
+  assert.match(edgeWorkflow, /inputs:\n\s+version:/);
+  assert.match(
+    edgeWorkflow,
+    /test:\n\s+name: Full test suite\n\s+uses: \.\/\.github\/workflows\/test\.yml/,
+  );
+  assert.match(
+    edgeWorkflow,
+    /publish:\n\s+name: Submit listed version to Edge Add-ons\n\s+needs: test/,
+  );
+  assert.match(edgeWorkflow, /npm run build:chrome/);
+  assert.match(edgeWorkflow, /submissions\/draft\/package/);
+  assert.match(edgeWorkflow, /submissions\/operations/);
+  assert.match(edgeWorkflow, /Authorization: ApiKey/);
+  assert.match(edgeWorkflow, /X-ClientID/);
+  assert.match(edgeWorkflow, /EDGE_PRODUCT_ID/);
+  assert.doesNotMatch(edgeWorkflow, /tags:\s*\n\s+- "v\*\.\*\.\*"/);
+});

@@ -167,6 +167,12 @@ tests/                  node:test 测试
 Chrome Web Store 的商品文案、权限说明、隐私披露和审核检查清单见
 [`CHROMEWEBSTORE.md`](CHROMEWEBSTORE.md)。
 
+### Microsoft Edge Add-ons
+
+`Publish Edge add-on` workflow 通过 Edge Add-ons Update REST API 上传并发布已存在的商店产品，需要
+`EDGE_API_KEY`、`EDGE_CLIENT_ID`、`EDGE_PRODUCT_ID` 三个仓库 Secret。API 不能创建新产品或修改商店元数据，
+首次上架需在 Partner Center 完成；配置与排错见 [`EDGEWEBSTORE.md`](EDGEWEBSTORE.md)。
+
 ## 许可证
 
 MIT，与上游一致。原始作品 © 2023 [kairi](https://github.com/kairi003)，详见 [LICENSE](LICENSE)。

@@ -20,6 +20,19 @@ export const collapsePartitionedCookies = (cookies) => {
 };
 
 /**
+ * Netscape rows are tab-delimited, so a literal tab, CR or LF inside a value
+ * would shift or split the row. Firefox accepts a tab in a Set-Cookie value,
+ * so escape those characters instead of emitting them raw. Percent-encoding
+ * keeps the line parseable and lets text cookie jars such as curl load it.
+ * @param {string} value
+ * @returns {string}
+ */
+export const escapeNetscapeValue = (value) =>
+  typeof value === 'string'
+    ? value.replace(/\t/g, '%09').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+    : value;
+
+/**
  * Convert Chrome's JSON format cookies data to a string array for Netscape format
  * @param {chrome.cookies.Cookie[]} cookies
  * @param {{ markHttpOnly?: boolean }} [options]
@@ -66,7 +79,13 @@ export const formatMap = {
         '# https://curl.haxx.se/rfc/cookie_spec.html',
         '# This is a generated file! Do not edit.',
         '',
-        ...netscapeTable.map((row) => row.join('\t')),
+        ...netscapeTable.map((row) =>
+          row
+            .map((cell, index) =>
+              index === 6 ? escapeNetscapeValue(cell) : cell,
+            )
+            .join('\t'),
+        ),
         '', // Add a new line at the end
       ].join('\n');
       return text;
