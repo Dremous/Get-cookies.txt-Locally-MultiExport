@@ -17,14 +17,14 @@ Edge 的 API 只能更新已经存在的产品，不能创建新产品，也不�
 | --- | --- |
 | `EDGE_API_KEY` | Partner Center 生成的 API key |
 | `EDGE_CLIENT_ID` | 同一页面生成的 Client ID |
-| `EDGE_PRODUCT_ID` | 扩展产品的 GUID |
+| `EDGE_PRODUCT_ID` | `pkfhjbingbjbnbgaddjphpapocegddbo`（本复刻版的商店产品 ID） |
 
-当前仓库只配置了 AMO 的两个 secret，没有 Edge 的三个；在补齐之前运行工作流会在 “Check Edge API credentials” 步骤明确失败，不会产生半提交。
+本复刻版的 Edge 商店产品已存在：[Get cookies.txt LOCALLY (Multi-Site)](https://microsoftedge.microsoft.com/addons/detail/get-cookiestxt-locally-/pkfhjbingbjbnbgaddjphpapocegddbo)，仓库已配置上述三个 secret。`0.8.14` 已提交，认证在 Microsoft 侧进行。
 
 ## 发布步骤
 
 1. 确认 `package.json`、`src/manifest.json`、`package-lock.json` 都是目标版本，且 `v<version>` tag 已指向当前 HEAD。
-2. Actions → **Publish Edge add-on** → Run workflow，`version` 填 `0.8.14`。
+2. Actions → **Publish Edge add-on** → Run workflow，`version` 填目标版本，例如 `0.8.14`。
 3. 工作流会：
    - 复用 `test.yml` 跑完整单测、Chrome E2E、Firefox E2E；
    - `npm run build:chrome` 生成 `dist/get-cookies.txt-locally_v<version>_chrome.zip`；
