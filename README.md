@@ -8,6 +8,11 @@ A fork of [kairi003/Get-cookies.txt-Locally](https://github.com/kairi003/Get-coo
 Cookies are still read with the `chrome.cookies` API and packaged entirely on your machine — there is no network code
 anywhere in the extension.
 
+<p>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/ecbd82ebbeb846bf8e87/"><img src="docs/store-firefox.svg" alt="Get the add-on for Firefox" height="60"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/get-cookiestxt-locally-/pkfhjbingbjbnbgaddjphpapocegddbo"><img src="docs/store-edge.png" alt="Get it from Microsoft Edge" height="60"></a>
+</p>
+
 ![Multi-site panel](docs/screenshot-multi.png)
 
 ## What is new compared with upstream

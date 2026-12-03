@@ -5,6 +5,11 @@
 
 所有 cookie 仍然只通过 `chrome.cookies` 读取，在本机打包；扩展里没有任何网络请求代码。
 
+<p>
+  <a href="https://addons.mozilla.org/zh-CN/firefox/addon/ecbd82ebbeb846bf8e87/"><img src="docs/store-firefox.svg" alt="获取 Firefox 附加组件" height="60"></a>
+  <a href="https://microsoftedge.microsoft.com/addons/detail/get-cookiestxt-locally-/pkfhjbingbjbnbgaddjphpapocegddbo"><img src="docs/store-edge-zh.png" alt="从 Microsoft Edge 获取" height="60"></a>
+</p>
+
 ![多站点面板](docs/screenshot-multi.png)
 
 ## 相比上游新增了什么
